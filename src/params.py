@@ -1,0 +1,157 @@
+"""
+Single source of truth for all millimeter dimensions of the
+2-Tier, 5-Lane Nespresso Vertuo Pop Pod Cabinet (Bambu Lab H2D, PLA + Accu Steel Dowels).
+
+REV 3 (Heavy-Duty Drawer Bowtie Upgrade):
+  - Removed Z-axis floor block tabs on drawers; replaced with 6x interlocking
+    bowtie dovetail keys PER DRAWER (4x between each of the 5 rows + 2x on the
+    thickened 5.0 mm left & right drawer side walls) so the long 434 mm drawers
+    cannot bend or snap under load!
+  - Thickened drawer side walls from 2.4 mm -> 5.0 mm (34.0 mm tall) to deeply
+    accommodate 3.0 mm flush side bowties with 2.0 mm solid backing.
+  - Cabinet side walls 6.0 mm (324.7 mm total outer width -> still fits H2D 325 mm bed in 1 piece!).
+  - V-guide rails shifted cleanly to X = ±103.5 mm (zero collision with inter-lane bowties!).
+  - ONE unified universal bowtie key size (36 x 12 x 3.0 mm) across both cabinet & drawers
+    (19 needed: 7 cabinet + 12 drawers -> print plate of 20 keys including 1 spare!).
+  - ZERO bowties on the top deck (completely flush, seamless 5.0 mm top surface).
+  - 12x deeply encapsulated Accu 4x28 mm DIN 7 stainless steel dowels (HDP-4-28-A1).
+"""
+
+# ---------------------------------------------------------------------------
+# Printer constraints (Bambu Lab H2D — single-nozzle build volume)
+# ---------------------------------------------------------------------------
+PRINTER_BED_X = 325.0
+PRINTER_BED_Y = 320.0
+PRINTER_BED_Z = 325.0
+
+# ---------------------------------------------------------------------------
+# Reference hardware: Standard Nespresso Vertuo Pop (rear water tank)
+# ---------------------------------------------------------------------------
+MACHINE_W = 136.0
+MACHINE_D = 426.0
+MACHINE_H = 250.0
+
+# Reference Vertuo pod geometry (all standard sizes share outer rim)
+POD_RIM_OD = 58.5          # Actual pod outer rim diameter (mm)
+POD_RIM_THICK = 2.4        # Actual crimped rim thickness (mm)
+POD_DOME_OD = 48.0         # Dome diameter near rim (mm)
+POD_DEPTH_ESPRESSO = 25.0
+POD_DEPTH_GRAN_LUNGO = 29.0
+POD_DEPTH_MUG = 32.0
+POD_DEPTH_XL = 37.0
+
+# ---------------------------------------------------------------------------
+# Dense vertical rim-slot lane geometry
+# ---------------------------------------------------------------------------
+NUM_LANES = 5
+NUM_FLOORS = 2
+
+LANE_RIM_DIA = 59.0        # Rim groove circular diameter (+0.5 to +1.85 mm clearance)
+LANE_DOME_DIA = 51.0       # Rib saddle inner diameter (+3.0 mm dome clearance)
+LANE_DIVIDER_T = 1.6       # Internal wall thickness between adjacent lanes (4 nozzle walls)
+SLOT_PITCH = 7.0           # Ultra-dense vertical rim-slot spacing (mm)
+SLOT_WIDTH = 3.6           # Rim groove width (+1.2 mm clearance over 2.4 mm rim)
+RIB_THICK = SLOT_PITCH - SLOT_WIDTH  # 3.4 mm sturdy curved PLA ribs
+CRADLE_HEIGHT = 24.0       # Height of curved cradle dividers above slot floor
+DRAWER_FLOOR_T = 4.0       # Solid base thickness under deepest rim groove
+
+# ---------------------------------------------------------------------------
+# Width stack-up (X-axis) -> 324.7 mm total (fits H2D 325 mm bed in 1 piece!)
+# ---------------------------------------------------------------------------
+DRAWER_INNER_W = NUM_LANES * LANE_RIM_DIA + (NUM_LANES - 1) * LANE_DIVIDER_T  # 301.4 mm
+DRAWER_SIDE_WALL_T = 5.0   # THICKENED 5.0 mm drawer walls for recessed side bowties!
+DRAWER_OUTER_W = DRAWER_INNER_W + 2 * DRAWER_SIDE_WALL_T                      # 311.4 mm
+DRAWER_SIDE_CLEAR = 0.65                                                       # per side
+CABINET_INNER_W = DRAWER_OUTER_W + 2 * DRAWER_SIDE_CLEAR                      # 312.7 mm
+CABINET_SIDE_WALL_T = 6.0  # HEAVY-DUTY 6.0 mm cabinet side walls (3 mm pocket + 3 mm backing)
+CABINET_OUTER_W = CABINET_INNER_W + 2 * CABINET_SIDE_WALL_T                   # 324.7 mm
+
+# ---------------------------------------------------------------------------
+# Depth stack-up (Y-axis) -> 445.0 mm total (split into Front & Back halves)
+# ---------------------------------------------------------------------------
+CABINET_OUTER_D = 445.0
+CABINET_BACK_WALL_T = 7.5  # Solid rear wall for box rigidity
+CABINET_SPLIT_Y = 222.5    # Front half = 222.5 mm, Back half = 222.5 mm
+
+DRAWER_FRONT_FACE_T = 5.0
+DRAWER_BACK_WALL_T = 4.0
+DRAWER_FRONT_FINGER_GAP = 10.0  # Clear grip space behind dipped front cutout
+DRAWER_REAR_CLEAR = 3.5         # Gap behind drawer before cabinet back wall
+DRAWER_OUTER_D = CABINET_OUTER_D - CABINET_BACK_WALL_T - DRAWER_REAR_CLEAR    # 434.0 mm
+DRAWER_USABLE_LANE_D = (
+    DRAWER_OUTER_D - DRAWER_FRONT_FACE_T - DRAWER_FRONT_FINGER_GAP - DRAWER_BACK_WALL_T
+)  # 415.0 mm
+NUM_SLOTS_PER_LANE = int(DRAWER_USABLE_LANE_D // SLOT_PITCH)
+DRAWER_SPLIT_Y = 217.0     # Clean flat seam: Drawer Front = 217.0 mm, Drawer Back = 217.0 mm
+
+# ---------------------------------------------------------------------------
+# Height stack-up (Z-axis) -> 176.5 mm total (~426.5 mm with Vertuo Pop)
+# ---------------------------------------------------------------------------
+CABINET_BASE_T = 10.0      # Heavy-duty 10 mm base (deeply encapsulates 4 mm steel dowels!)
+V_RAIL_H = 3.0             # Support-free 45-deg bottom V-guide rail height
+V_RAIL_BASE_W = 8.0
+V_RAIL_TOP_W = 2.0
+V_RAIL_CLEAR = 0.4         # Running clearance in drawer underside groove
+
+BAY_CLEAR_H = 66.0         # Internal bay height
+MID_SHELF_T = 12.0         # Heavy-duty 12 mm divider shelf between Floor 1 & 2!
+ROOF_THICK = 20.0          # Heavy-duty 20 mm internally ribbed anti-sag PLA roof
+ROOF_SKIN_TOP_T = 5.0      # Thick 5 mm solid seamless top deck (ZERO top bowties!)
+ROOF_RIB_DEPTH = ROOF_THICK - ROOF_SKIN_TOP_T  # 15.0 mm deep internal grid ribs
+SPILL_LIP_H = 2.5          # Raised perimeter drip lip around top deck
+SPILL_LIP_W = 4.5
+
+CABINET_BODY_H = (
+    CABINET_BASE_T + BAY_CLEAR_H + MID_SHELF_T + BAY_CLEAR_H + ROOF_THICK
+)  # 174.0 mm
+CABINET_TOTAL_H = CABINET_BODY_H + SPILL_LIP_H  # 176.5 mm
+
+# Drawer front & side heights
+DRAWER_FRONT_H = 62.0      # Covers pods cleanly inside 66 mm bay
+DRAWER_SIDE_H = 34.0       # Tall & stiff 5.0 x 34.0 mm side beams for side bowties!
+# Minimalist dipped top-edge cutout handle (matching rim_slot_closeup)
+HANDLE_DIP_W = 100.0
+HANDLE_DIP_DEPTH = 15.0
+HANDLE_DIP_R = 12.0
+
+# ---------------------------------------------------------------------------
+# Off-the-shelf UK hardware (Accu & Screwfix) + Unified Bowtie Joinery
+# ---------------------------------------------------------------------------
+# 1) Steel Dowel Pins: Accu DIN 7 Stainless Steel (A1) 4 mm x 28 mm (SKU: HDP-4-28-A1)
+DOWEL_SKU = "Accu HDP-4-28-A1"
+DOWEL_DIA = 4.0
+DOWEL_HOLE_DIA = 4.15
+DOWEL_LEN = 28.0
+DOWEL_COUNT = 12
+
+# 2) ONE UNIFIED Drop-In Printed Bowtie Dovetail Key (36 x 12 x 3.0 mm) across BOTH Cabinet & Drawers!
+#    - Cabinet (7x): 2x Left side + 2x Right side + 3x Base underside (ZERO on top deck!)
+#    - Lower Drawer (6x): 4x Underside between each of the 5 rows + 2x Thickened 5.0 mm sides!
+#    - Upper Drawer (6x): 4x Underside between each of the 5 rows + 2x Thickened 5.0 mm sides!
+#    Total = 19 keys needed (print plate includes 20 keys = 19 + 1 spare!)
+BOWTIE_LEN = 36.0          # Spans 18 mm into each half across split seam
+BOWTIE_NECK_W = 7.0        # 7 x 3 mm = 21 mm^2 PLA neck (~100 kg tensile strength each!)
+BOWTIE_END_W = 12.0        # Fits cleanly between lanes with 2.2 mm gap to V-grooves!
+BOWTIE_DEPTH = 3.0         # Leaves 2.0 mm backing on 5 mm drawer walls & 3.0 mm on 6 mm cabinet walls!
+BOWTIE_CABINET_COUNT = 7
+BOWTIE_DRAWER_COUNT = 6    # Per drawer (4 inter-row + 2 side walls)
+BOWTIE_TOTAL_NEEDED = BOWTIE_CABINET_COUNT + 2 * BOWTIE_DRAWER_COUNT  # 19 keys!
+BOWTIE_PLATE_COUNT = 20    # 19 needed + 1 spare
+
+# 3) Anti-Slip Rubber Pads: Screwfix Fix-O-Moll 12 mm x 3.2 mm (SKU: 651XX)
+PAD_SKU = "Screwfix 651XX"
+PAD_POCKET_DIA = 13.0
+PAD_POCKET_DEPTH = 1.5
+PAD_COUNT = 6
+
+# Rear power-cord pass-through notch
+CORD_NOTCH_W = 26.0
+CORD_NOTCH_H = 14.0
+
+PRINT_TOLERANCE = 0.25     # Per-side slip/glue clearance for Bambu PLA
+
+# Quick-print test coupon (tests pod rim slots + Accu 4 mm pin + universal bowtie key!)
+COUPON_LANES = 1
+COUPON_SLOTS = 8
+COUPON_D = COUPON_SLOTS * SLOT_PITCH + 6.0   # 62.0 mm
+COUPON_W = LANE_RIM_DIA + 2 * 5.0            # 69.0 mm (matches exact 5.0 mm drawer side wall!)

@@ -1,0 +1,18 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Generated CAD binaries (published as GitHub Release assets, not tracked in Git!)
+dist/
+cad_exports/
+*.stl
+*.step
+*.stp
+*.3mf
+*.zip
+
+# Scratch / OS
+.DS_Store
+Thumbs.db
