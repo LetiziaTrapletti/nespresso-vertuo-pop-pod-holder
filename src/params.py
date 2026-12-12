@@ -77,13 +77,13 @@ CABINET_BACK_WALL_T = 7.5  # Solid rear wall for box rigidity
 CABINET_SPLIT_Y = 222.5    # Front half = 222.5 mm, Back half = 222.5 mm
 
 DRAWER_FRONT_FACE_T = 5.0
-DRAWER_BACK_WALL_T = 4.0
+DRAWER_BACK_WALL_T = 5.5   # Reinforced 5.5 mm thick rear wall + chunky 12x5.5 mm stop posts!
 DRAWER_FRONT_FINGER_GAP = 10.0  # Clear grip space behind dipped front cutout
 DRAWER_REAR_CLEAR = 3.5         # Gap behind drawer before cabinet back wall
 DRAWER_OUTER_D = CABINET_OUTER_D - CABINET_BACK_WALL_T - DRAWER_REAR_CLEAR    # 434.0 mm
 DRAWER_USABLE_LANE_D = (
     DRAWER_OUTER_D - DRAWER_FRONT_FACE_T - DRAWER_FRONT_FINGER_GAP - DRAWER_BACK_WALL_T
-)  # 415.0 mm
+)  # 413.5 mm
 NUM_SLOTS_PER_LANE = int(DRAWER_USABLE_LANE_D // SLOT_PITCH)
 DRAWER_SPLIT_Y = 217.0     # Clean flat seam: Drawer Front = 217.0 mm, Drawer Back = 217.0 mm
 
@@ -109,9 +109,12 @@ CABINET_BODY_H = (
 )  # 174.0 mm
 CABINET_TOTAL_H = CABINET_BODY_H + SPILL_LIP_H  # 176.5 mm
 
-# Drawer front & side heights
+# Drawer front, side & reinforced pull-out stop posts
 DRAWER_FRONT_H = 62.0      # Covers pods cleanly inside 66 mm bay
 DRAWER_SIDE_H = 34.0       # Tall 3.0 x 34.0 mm side beams with flush through-slot side bowties!
+DRAWER_STOP_X = 135.0      # Shifted ~13 mm inward from outer edge -> 4.3 mm clear of Bay 2 45-deg roof gussets!
+DRAWER_STOP_POST_W = 12.0  # Sturdy 12.0 x 5.5 mm vertical posts with 45-deg base shoulder gussets
+DRAWER_STOP_POST_H = 64.5  # Engages Z=63.5..66.0 mm ceiling stop nub by 1.0 mm
 # Minimalist dipped top-edge cutout handle (matching rim_slot_closeup)
 HANDLE_DIP_W = 100.0
 HANDLE_DIP_DEPTH = 15.0

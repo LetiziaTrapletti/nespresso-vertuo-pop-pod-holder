@@ -1,8 +1,8 @@
-# Nespresso Vertuo Pop — 2-Tier, 5-Lane Under-Machine Pod Holder (`v1.0.1`)
+# Nespresso Vertuo Pop — 2-Tier, 5-Lane Under-Machine Pod Holder (`v1.0.2`)
 
 A parametric, **100% support-free 3D-printable** under-machine coffee pod drawer cabinet designed specifically for the **Standard Nespresso Vertuo Pop** (`136 × 426 × 250 mm`) and printed in **PLA on a Bambu Lab H2D** (`325 × 320 × 325 mm` single-nozzle build volume).
 
-> **Want to print right away?** Download the ready-to-slice `.STL` files (or the all-in-one zip) directly from [**GitHub Releases (`v1.0.1`)**](https://github.com/LetiziaTrapletti/nespresso-vertuo-pop-pod-holder/releases/tag/v1.0.1).
+> **Want to print right away?** Download the ready-to-slice `.STL` files (or the all-in-one zip) directly from [**GitHub Releases (`v1.0.2`)**](https://github.com/LetiziaTrapletti/nespresso-vertuo-pop-pod-holder/releases/tag/v1.0.2).
 
 ![Visual Concept Overview](docs/images/concept_overview.jpg)
 
@@ -17,7 +17,7 @@ A parametric, **100% support-free 3D-printable** under-machine coffee pod drawer
   * `20.0 mm` internally cellular ribbed roof with a seamless `5.0 mm` solid top deck (**no visible top bowties**).
   * `12.0 mm` thick mid-shelf, `10.0 mm` thick baseplate, `4.0 mm` solid cabinet side walls (`9 mm` Bay-2 corner gussets), `7.5 mm` solid back wall.
   * Split front-to-back into two halves (`222.5 mm` each) aligned on **`12×` deeply encapsulated Accu `Ø 4 × 28 mm` stainless steel dowel pins** and locked with `7×` unified bowtie keys (`4×` through-slot side bowties + `3×` blind underside bowties).
-* **Reinforced Bowtie-Locked Drawers:** `3.0 × 34.0 mm` drawer side walls with **`6×` unified bowtie keys per drawer** (`4×` blind underside between each of the 5 rows + `2×` flush through-slot side walls) so the long `434 mm` drawers cannot flex or snap. Minimalist `100 × 15 mm` smooth dipped top-edge cutout handles.
+* **Reinforced Bowtie-Locked Drawers & Sturdy Pull-Out Stops:** `3.0 × 34.0 mm` drawer side walls with **`6×` unified bowtie keys per drawer** (`4×` blind underside between each of the 5 rows + `2×` flush through-slot side walls), reinforced **`5.5 mm` thick rear wall** with chunky **`12.0 × 5.5 mm` vertical pull-out stop posts** (`45°` base shoulder gussets, inset to `X = ±135 mm` for `4.3 mm` clearance from Bay 2's `45°` corner gussets), and minimalist `100 × 15 mm` smooth dipped top-edge cutout handles.
 * **100% Support-Free on Bambu Lab H2D:** Every `.STL` is pre-oriented flat on `Z = 0` (`0%` supports required) and fits strictly within the `325 × 320 × 325 mm` single-nozzle build volume.
 
 ---
@@ -36,18 +36,18 @@ A parametric, **100% support-free 3D-printable** under-machine coffee pod drawer
 
 ## Print Order & Bambu Studio Settings (Bambu Lab H2D, PLA)
 
-**Always print `01_test_coupon_1lane_v1.0.1.stl` FIRST (~25 min, ~73 g PLA)** to verify pod rim drop-in fit, Accu `Ø 4 mm` steel dowel fit, and unified bowtie slip clearance before printing the full cabinet!
+**Always print `01_test_coupon_1lane_v1.0.2.stl` FIRST (~25 min, ~73 g PLA)** to verify pod rim drop-in fit, Accu `Ø 4 mm` steel dowel fit, and unified bowtie slip clearance before printing the full cabinet!
 
 | # | Release STL File | Qty | Bed Footprint (`X × Y × Z` mm) | Est. PLA (`15%` Gyroid) | Recommended Settings |
 | :-: | :--- | :-: | :---: | :---: | :--- |
-| **1** | `01_test_coupon_1lane_v1.0.1.stl` | `1×` *(first!)* | `69.0 × 82.0 × 28.0` | `~73 g` | `0.20 mm`, 4 walls, 25% gyroid, **0% supports** |
-| **2** | `02_cabinet_front_v1.0.1.stl` | `1×` | `316.6 × 176.5 × 222.5` | `~1,239 g` | `0.20 mm`, **4 walls**, 15% gyroid, **3–4 mm outer brim** *(or inner/mouse-ear brim)*, **0% supports** |
-| **3** | `03_cabinet_back_v1.0.1.stl` | `1×` | `316.6 × 176.5 × 222.5` | `~1,367 g` | `0.20 mm`, **4 walls**, 15% gyroid, **3–4 mm outer brim** *(or inner/mouse-ear brim)*, **0% supports** |
-| **4** | `04_bowtie_keys_20x_v1.0.1.stl` | `1×` *(20 keys)* | `200.0 × 63.0 × 2.8` | `~20 g` | `0.20 mm`, 4 walls, **100% infill**, **0% supports** |
-| **5** | `05_drawer_front_x2_v1.0.1.stl` | **`2×`** | `307.4 × 217.0 × 62.0` | `~647 g` ea | `0.20 mm`, **4 walls**, 15% gyroid, **0% supports** |
-| **6** | `06_drawer_back_x2_v1.0.1.stl` | **`2×`** | `307.4 × 217.0 × 64.5` | `~626 g` ea | `0.20 mm`, **4 walls**, 15% gyroid, **0% supports** |
+| **1** | `01_test_coupon_1lane_v1.0.2.stl` | `1×` *(first!)* | `69.0 × 82.0 × 28.0` | `~73 g` | `0.20 mm`, 4 walls, 25% gyroid, **0% supports** |
+| **2** | `02_cabinet_front_v1.0.2.stl` | `1×` | `316.6 × 176.5 × 222.5` | `~1,240 g` | `0.20 mm`, **4 walls**, 15% gyroid, **3–4 mm outer brim** *(or inner/mouse-ear brim)*, **0% supports** |
+| **3** | `03_cabinet_back_v1.0.2.stl` | `1×` | `316.6 × 176.5 × 222.5` | `~1,367 g` | `0.20 mm`, **4 walls**, 15% gyroid, **3–4 mm outer brim** *(or inner/mouse-ear brim)*, **0% supports** |
+| **4** | `04_bowtie_keys_20x_v1.0.2.stl` | `1×` *(20 keys)* | `200.0 × 63.0 × 2.8` | `~20 g` | `0.20 mm`, 4 walls, **100% infill**, **0% supports** |
+| **5** | `05_drawer_front_x2_v1.0.2.stl` | **`2×`** | `307.4 × 217.0 × 62.0` | `~647 g` ea | `0.20 mm`, **4 walls**, 15% gyroid, **0% supports** |
+| **6** | `06_drawer_back_x2_v1.0.2.stl` | **`2×`** | `307.4 × 217.0 × 64.5` | `~635 g` ea | `0.20 mm`, **4 walls**, 15% gyroid, **0% supports** |
 
-*Estimated total PLA for the full build (excluding test coupon): `~5.17 kg` (recommended: Bambu PLA Matte Charcoal/Black). On the H2D, shift the cabinet slightly toward the active nozzle's side (left or right `325 mm` zone) or rotate `90°` along the `320 mm` Y-axis!*
+*Estimated total PLA for the full build (excluding test coupon): `~5.19 kg` (recommended: Bambu PLA Matte Charcoal/Black). On the H2D, shift the cabinet slightly toward the active nozzle's side (left or right `325 mm` zone) or rotate `90°` along the `320 mm` Y-axis!*
 
 ---
 

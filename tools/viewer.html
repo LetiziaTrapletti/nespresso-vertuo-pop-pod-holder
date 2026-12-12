@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>3D CAD Explorer (v1.0.1) — Vertuo Pop 2-Tier Pod Cabinet</title>
+<title>3D CAD Explorer (v1.0.2) — Vertuo Pop 2-Tier Pod Cabinet</title>
 <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
 <style>
   :root {
@@ -19,8 +19,8 @@
   <!-- Header -->
   <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--border)]">
     <div>
-      <h1 class="text-base font-semibold tracking-tight">3D CAD Explorer (v1.0.1) — 2-Tier, 5-Lane Vertuo Pop Pod Cabinet</h1>
-      <p class="text-xs text-[var(--muted-foreground)]">316.6 × 445.0 × 176.5 mm (H2D single-nozzle fit!) · Through-slot side bowties · 6× bowties/drawer · 12× Accu 4×28 mm dowels</p>
+      <h1 class="text-base font-semibold tracking-tight">3D CAD Explorer (v1.0.2) — 2-Tier, 5-Lane Vertuo Pop Pod Cabinet</h1>
+      <p class="text-xs text-[var(--muted-foreground)]">316.6 × 445.0 × 176.5 mm · Through-slot bowties · 5.5 mm reinforced rear stop posts (±135 mm) · 12× Accu 4×28 mm dowels</p>
     </div>
     <div class="flex flex-wrap gap-1.5 text-xs">
       <button data-preset="front" class="preset-btn px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--accent)]">Front 3/4</button>
@@ -280,9 +280,9 @@ function buildDrawerHalf(y0, y1, isFront) {
     m.addBox(50, 0, 0, hw, 5, P.DFRONT_H);
     m.addBox(-50, 0, 0, 50, 5, P.DFRONT_H - 15);
   } else {
-    m.addBox(-hw, y1 - 4, 0, hw, y1, P.DSIDE_H);
-    m.addBox(-152, y1 - 4, P.DSIDE_H, -144, y1, 62.5);
-    m.addBox(144, y1 - 4, P.DSIDE_H, 152, y1, 62.5);
+    m.addBox(-hw, y1 - 5.5, 0, hw, y1, P.DSIDE_H);
+    m.addBox(-141, y1 - 5.5, P.DSIDE_H, -129, y1, 64.5);
+    m.addBox(129, y1 - 5.5, P.DSIDE_H, 141, y1, 64.5);
   }
   return m;
 }

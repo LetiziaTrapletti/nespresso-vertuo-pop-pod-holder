@@ -192,11 +192,11 @@ def build_cabinet_halves():
                     make_face()
             extrude(rsk.sketch.translate((0, 10.0, 0)), amount=-(D_bay - 16.0))
 
-        # 7. Built-in front ceiling pull-out stop nubs (at X = ±138 mm, clear of Bay 2 corner gussets)
+        # 7. Built-in front ceiling pull-out stop nubs (at X = ±135 mm -> 4.3 mm clear of Bay 2 45-deg roof gussets!)
         for bz0 in (bay1_z0, bay2_z0):
-            for sx in (-138.0, 138.0):
+            for sx in (-P.DRAWER_STOP_X, P.DRAWER_STOP_X):
                 with Locations((sx, 10.0, bz0 + P.BAY_CLEAR_H - 1.25)):
-                    Box(10.0, 8.0, 2.5)
+                    Box(P.DRAWER_STOP_POST_W, 8.0, 2.5)
 
         # 8. Rear power-cord pass-through notch
         with Locations((0, D - P.CABINET_BACK_WALL_T / 2.0, P.CORD_NOTCH_H / 2.0)):
@@ -325,7 +325,7 @@ def build_drawer_halves():
     lane_y0_aligned = 15.7
     rib_intervals = []
     y_cur = lane_y0_aligned
-    while y_cur + P.SLOT_PITCH <= lane_y1 + 0.1:
+    while y_cur + P.SLOT_PITCH <= lane_y1 + 0.3:
         rib_intervals.append((y_cur + P.SLOT_WIDTH, y_cur + P.SLOT_PITCH))
         y_cur += P.SLOT_PITCH
 
@@ -339,17 +339,33 @@ def build_drawer_halves():
         with Locations((0, lane_y0_aligned / 2.0, P.DRAWER_FLOOR_T / 2.0)):
             Box(W, lane_y0_aligned, P.DRAWER_FLOOR_T)
 
-        # 3. THICKENED 5.0 mm x 34.0 mm Left & Right outer drawer side walls!
+        # 3. 3.0 mm x 34.0 mm Left & Right outer drawer side walls (with through-slot side bowties)
         for sx in (-W / 2.0 + P.DRAWER_SIDE_WALL_T / 2.0, W / 2.0 - P.DRAWER_SIDE_WALL_T / 2.0):
             with Locations((sx, D / 2.0, H_side / 2.0)):
                 Box(P.DRAWER_SIDE_WALL_T, D, H_side)
 
-        # 4. Back wall (34 mm tall) + 2 subtle rear corner pull-out stop lugs (64.5 mm tall -> engages 63.5 mm ceiling nub!)
+        # 4. Reinforced 5.5 mm back wall (34 mm tall) + 2 chunky 12 x 5.5 mm vertical pull-out stop posts
+        #    at X = ±135 mm (4.3 mm clear of Bay 2 45-deg corner gussets!) with 45-deg shoulder gussets!
         with Locations((0, D - P.DRAWER_BACK_WALL_T / 2.0, H_side / 2.0)):
             Box(W, P.DRAWER_BACK_WALL_T, H_side)
-        for sx in (-138.0, 138.0):
-            with Locations((sx, D - P.DRAWER_BACK_WALL_T / 2.0, 64.5 / 2.0)):
-                Box(8.0, P.DRAWER_BACK_WALL_T, 64.5)
+        with BuildSketch(Plane.XZ) as sk_posts:
+            pw_half = P.DRAWER_STOP_POST_W / 2.0
+            shoulder = 4.0  # 45-deg base fillet shoulder (widens base from 12 -> 20 mm across Z=34..38 mm)
+            for sx in (-P.DRAWER_STOP_X, P.DRAWER_STOP_X):
+                with BuildLine():
+                    Polyline(
+                        (sx - pw_half - shoulder, H_side - 1.0),
+                        (sx + pw_half + shoulder, H_side - 1.0),
+                        (sx + pw_half + shoulder, H_side),
+                        (sx + pw_half, H_side + shoulder),
+                        (sx + pw_half, P.DRAWER_STOP_POST_H),
+                        (sx - pw_half, P.DRAWER_STOP_POST_H),
+                        (sx - pw_half, H_side + shoulder),
+                        (sx - pw_half - shoulder, H_side),
+                        (sx - pw_half - shoulder, H_side - 1.0),
+                    )
+                make_face()
+        extrude(sk_posts.sketch.translate((0, D - P.DRAWER_BACK_WALL_T, 0)), amount=-P.DRAWER_BACK_WALL_T)
 
         # 5. Front faceplate (62 mm tall) with smooth minimalist 100 x 15 mm dipped top-edge cutout!
         with BuildSketch(Plane.XZ) as sk_front:

@@ -3,6 +3,17 @@
 All notable revisions to the **Nespresso Vertuo Pop 2-Tier Pod Holder** are documented here.
 Binary `.STL` and `.STEP` files for each version are attached as downloadable assets on the corresponding [GitHub Release](https://github.com/LetiziaTrapletti/nespresso-vertuo-pop-pod-holder/releases).
 
+## [v1.0.2] — 2026-12-12 (Reinforced Pull-Out Stop Posts & Bay-2 Gusset Clearance)
+
+Resolved a conflict between the Bay 2 internal `45°` roof-corner gussets (`X = ±145.3..154.3 mm`) and the rear drawer pull-out stop posts, and significantly thickened the drawer back wall so the vertical stop posts cannot snap.
+
+### Changed
+* **Shifted pull-out stop posts & ceiling nubs inward to `X = ±135.0 mm`** (`~13 mm` inward from the original outer corner position), giving **`4.3 mm` clear horizontal separation** from the Bay 2 `45°` top-corner gussets while still clearing all Vertuo pod rims in Lanes 1 & 5 by `≥ 1.8 mm` vertically.
+* **Thickened drawer back wall (`4.0 mm → 5.5 mm`):** Both vertical rear stop posts are now chunky **`12.0 × 5.5 mm × 64.5 mm`** posts with **`45°` base shoulder gussets** (`20 mm` wide at the base tapering to `12 mm`), printing 100% support-free while eliminating any brittle stress riser.
+* **Kept all `59` rim slots per lane** (`295`/drawer, `590` total) and the exact `316.6 mm` H2D single-nozzle cabinet width.
+
+---
+
 ## [v1.0.1] — 2026-12-12 (Bambu Lab H2D Single-Nozzle Bed-Fit Fix)
 
 Slimmed the cabinet by **`-8.1 mm`** (`324.7 mm → 316.6 mm`) so both cabinet halves fit comfortably inside the **Bambu Lab H2D's `325 × 320 mm` single-nozzle print zone** with room for an outer brim (`3–4 mm`) on a single spool — **or** rotated `90°` along the `320 mm` Y-axis!

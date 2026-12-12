@@ -66,3 +66,10 @@ This log captures every requirement, trade-off, hardware selection, and design r
   * All 5 pod lanes stay full `59.0 mm`, all 4 inter-row bowties (`±30.3, ±90.9 mm`) and V-guide rails (`±103.5 mm`) remain untouched.
   * Shifted outer steel dowels slightly inward to `±140.0, ±47.0 mm` and aligned pull-out stop nubs & rear stop lugs to `±138.0 mm` (`64.5 mm` tall lug engaging the `63.5 mm` ceiling nub cleanly while clearing Bay 2's `9 mm` corner gussets).
 
+### `v1.0.2` — Reinforced `5.5 mm` Drawer Back Wall & Inward Pull-Out Stop Posts (`±135 mm`)
+* **Trigger (user CAD review):** Spotted that the rear vertical stop posts near the outer corners could conflict with Bay 2's internal `45°` top-corner roof gussets (`X = ±145.3..154.3 mm`), and the original thin (`4 mm`) rear wall made the upright posts vulnerable to snapping under strong pull-out force.
+* **Fix:**
+  * Shifted both the **rear drawer stop posts** and the **cabinet front ceiling stop nubs** inward to **`X = ±135.0 mm`** (`12.0 mm` wide → `X = ±129..141 mm`, giving **`4.3 mm` clear horizontal air gap** away from the Bay 2 `45°` gussets AND `≥ 1.8 mm` vertical clearance above all Vertuo pod rims in Lanes 1 & 5).
+  * Thickened `DRAWER_BACK_WALL_T` from `4.0 mm → 5.5 mm` and upgraded both stop lugs into sturdy **`12.0 × 5.5 × 64.5 mm`** vertical posts with **`45°` base shoulder gussets** (`20 mm` wide base tapering smoothly to `12 mm`), keeping all `59` slots per lane (`590` total) and `0%` supports.
+
+

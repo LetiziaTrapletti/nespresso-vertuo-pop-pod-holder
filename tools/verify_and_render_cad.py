@@ -37,7 +37,7 @@ def audit_stls():
         ("drawer_back", 2),
     ]
     report = []
-    print("\n=== AUTOMATED STL GEOMETRY & H2D PRINT-BED AUDIT (v1.0.1) ===")
+    print("\n=== AUTOMATED STL GEOMETRY & H2D PRINT-BED AUDIT (v1.0.2) ===")
     print(f"{'PART':<22} | {'WATER':<5} | {'TRIS':>7} | {'X × Y × Z (mm)':<23} | {'Z_MIN':>6} | {'H2D':<4} | {'EST PLA (g)'}")
     print("-" * 96)
     total_pla_g = 0.0
@@ -235,8 +235,8 @@ def render_static_views(audit_report):
   canvas {{ width:100%; height:440px; display:block; }}
 </style></head><body>
 <div class="hdr">
-  <div><div style="font-size:18px;font-weight:700;">ACTUAL 3D CAD ASSEMBLY RENDERS (v1.0.1 — EXPORTED .STL SOLIDS)</div>
-  <div style="font-size:12px;color:#94a3b8;">2-Tier, 5-Lane Vertuo Pop Pod Cabinet — 316.6 mm Width (H2D Single-Nozzle Fit!) + Through-Slot Side Bowties</div></div>
+  <div><div style="font-size:18px;font-weight:700;">ACTUAL 3D CAD ASSEMBLY RENDERS (v1.0.2 — EXPORTED .STL SOLIDS)</div>
+  <div style="font-size:12px;color:#94a3b8;">2-Tier, 5-Lane Vertuo Pop Pod Cabinet — 316.6 mm Width + Through-Slot Bowties + Reinforced 5.5 mm Stop Posts (±135 mm)</div></div>
   <div style="font-size:12px;color:#38bdf8;font-weight:700;">OPEN-CASCADE B-REP → WATERTIGHT STL</div>
 </div>
 <div class="grid">
