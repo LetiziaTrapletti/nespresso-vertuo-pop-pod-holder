@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>3D CAD Explorer (REV 3) — Vertuo Pop 2-Tier Pod Cabinet</title>
+<title>3D CAD Explorer (v1.0.1) — Vertuo Pop 2-Tier Pod Cabinet</title>
 <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
 <style>
   :root {
@@ -19,8 +19,8 @@
   <!-- Header -->
   <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--border)]">
     <div>
-      <h1 class="text-base font-semibold tracking-tight">3D CAD Explorer (REV 3) — 2-Tier, 5-Lane Vertuo Pop Pod Cabinet</h1>
-      <p class="text-xs text-[var(--muted-foreground)]">324.7 × 445.0 × 176.5 mm · 5.0 mm drawer walls · 6× bowties/drawer (4 inter-row + 2 side) · 12× Accu 4×28 mm dowels</p>
+      <h1 class="text-base font-semibold tracking-tight">3D CAD Explorer (v1.0.1) — 2-Tier, 5-Lane Vertuo Pop Pod Cabinet</h1>
+      <p class="text-xs text-[var(--muted-foreground)]">316.6 × 445.0 × 176.5 mm (H2D single-nozzle fit!) · Through-slot side bowties · 6× bowties/drawer · 12× Accu 4×28 mm dowels</p>
     </div>
     <div class="flex flex-wrap gap-1.5 text-xs">
       <button data-preset="front" class="preset-btn px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--accent)]">Front 3/4</button>
@@ -83,22 +83,22 @@
   <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 text-xs">
     <div class="p-2.5 rounded border border-[var(--border)] bg-[var(--card)]">
       <div class="font-semibold">cabinet_front</div>
-      <div class="text-[var(--muted-foreground)] font-mono">324.7×176.5×222.5</div>
-      <div class="text-[var(--success)] font-medium">1× · 6.0 mm walls</div>
+      <div class="text-[var(--muted-foreground)] font-mono">316.6×176.5×222.5</div>
+      <div class="text-[var(--success)] font-medium">1× · 4.0 mm walls</div>
     </div>
     <div class="p-2.5 rounded border border-[var(--border)] bg-[var(--card)]">
       <div class="font-semibold">cabinet_back</div>
-      <div class="text-[var(--muted-foreground)] font-mono">324.7×176.5×222.5</div>
+      <div class="text-[var(--muted-foreground)] font-mono">316.6×176.5×222.5</div>
       <div class="text-[var(--success)] font-medium">1× · 0% supports</div>
     </div>
     <div class="p-2.5 rounded border border-[var(--border)] bg-[var(--card)]">
       <div class="font-semibold">drawer_front</div>
-      <div class="text-[var(--muted-foreground)] font-mono">311.4×217.0×62.0</div>
-      <div class="text-[var(--success)] font-medium">2× · 5.0 mm walls</div>
+      <div class="text-[var(--muted-foreground)] font-mono">307.4×217.0×62.0</div>
+      <div class="text-[var(--success)] font-medium">2× · 3.0 mm walls</div>
     </div>
     <div class="p-2.5 rounded border border-[var(--border)] bg-[var(--card)]">
       <div class="font-semibold">drawer_back</div>
-      <div class="text-[var(--muted-foreground)] font-mono">311.4×217.0×62.5</div>
+      <div class="text-[var(--muted-foreground)] font-mono">307.4×217.0×64.5</div>
       <div class="text-[var(--success)] font-medium">2× · 6× bowties ea</div>
     </div>
     <div class="p-2.5 rounded border border-[var(--border)] bg-[var(--card)]">
@@ -115,16 +115,16 @@
 </div>
 
 <script>
-// Exact REV 3 millimeter dimensions from params.py
+// Exact v1.0.1 millimeter dimensions from params.py
 const P = {
-  W: 324.7, D: 445.0, H: 174.0, LIP_H: 2.5, LIP_W: 4.5,
-  WALL: 6.0, BASE: 10.0, BAY: 66.0, MID: 12.0, ROOF: 20.0,
+  W: 316.6, D: 445.0, H: 174.0, LIP_H: 2.5, LIP_W: 4.5,
+  WALL: 4.0, BASE: 10.0, BAY: 66.0, MID: 12.0, ROOF: 20.0,
   SPLIT_Y: 222.5,
-  DW: 311.4, DD: 434.0, DSPLIT: 217.0, DFLOOR: 4.0, DFRONT_H: 62.0, DSIDE_H: 34.0, DWALL: 5.0,
+  DW: 307.4, DD: 434.0, DSPLIT: 217.0, DFLOOR: 4.0, DFRONT_H: 62.0, DSIDE_H: 34.0, DWALL: 3.0,
   LANE_X: [-121.2, -60.6, 0, 60.6, 121.2],
   INTER_ROW_X: [-90.9, -30.3, 30.3, 90.9],
   VRAIL_X: [-103.5, 103.5],
-  DOWEL_X: [-144, -48, 48, 144],
+  DOWEL_X: [-140, -47, 47, 140],
   DOWEL_Z: [5.0, 82.0, 161.5],
   SIDE_BT_Z: [43.0, 121.0],
   BOT_BT_X: [-96, 0, 96],

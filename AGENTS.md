@@ -22,16 +22,16 @@ Follow these engineering invariants and workflows whenever modifying parameters,
 ## 2. Hard Physical & Manufacturing Invariants (DO NOT BREAK)
 
 1. **Printer Build Volume (Bambu Lab H2D single-nozzle):**
-   * Max part bounding box MUST stay strictly within **`325.0 × 320.0 × 325.0 mm`**.
-   * Outer cabinet width (`CABINET_OUTER_W`, currently `324.7 mm`) fits in **one single piece** across the X-axis so there is no weak left-to-right seam in the load-bearing roof.
+   * Max part bounding box MUST stay strictly within **`325.0 × 320.0 × 325.0 mm`** (with **≥ 8 mm X-margin** so a `3–4 mm` outer brim fits inside a single H2D nozzle zone without needing dual-nozzle filament matching!).
+   * Outer cabinet width (`CABINET_OUTER_W`, currently **`316.6 mm`**) fits in **one single piece** across the X-axis (8.4 mm spare on H2D's 325 mm single-nozzle X, AND fits rotated 90° along the 320 mm Y-axis!).
    * Depth (`CABINET_OUTER_D = 445.0 mm`) is split front-to-back into `222.5 mm` halves (`cabinet_front`, `cabinet_back`) and `217.0 mm` drawer halves (`drawer_front`, `drawer_back`).
 2. **100% Support-Free Printing (`0%` supports):**
    * `cabinet_front` MUST be exported rotated `-90°` around `X` so its flat split seam face (`Y = 222.5 mm`) lies flat at `Z = 0`.
    * `cabinet_back` MUST be exported rotated `-90°` around `X` so its solid `7.5 mm` back wall (`Y = 445.0 mm`) lies flat at `Z = 0`.
    * `drawer_front`, `drawer_back`, `bowtie_keys_20x`, and `test_coupon_1lane` print flat on their bottom base (`Z = 0`).
    * Roof lightening tunnels MUST run longitudinally along `Y` (never transverse floating ribs across `X`), so they grow vertically with zero overhangs during upright printing.
-3. **Flush Top Deck:**
-   * **NEVER place bowtie dovetail pockets on the top deck.** Bowties belong strictly on the cabinet's left/right side walls (`4×`), cabinet underside (`3×`), and drawer undersides (`4×` inter-row) + thickened `5.0 mm` drawer side walls (`2×`).
+3. **Flush Top Deck & Through-Slot Side Bowties:**
+   * **NEVER place bowtie dovetail pockets on the top deck.** Bowties belong strictly on the cabinet's left/right `4.0 mm` side walls (`4×` through-slots), cabinet underside (`3×` blind pockets), and drawer undersides (`4×` blind inter-row pockets) + `3.0 mm` drawer side walls (`2×` flush through-slots).
 4. **Full Encapsulation of Accu `4 × 28 mm` Steel Dowels (`HDP-4-28-A1`):**
    * Every `Ø 4.15 mm` dowel bore MUST maintain **`≥ 2.5 mm` of solid PLA wall around it in all directions** (`20 mm` roof, `12 mm` mid-shelf, `10 mm` baseplate). Never place dowels in thin walls or intersect them with bottom bowties or anti-slip pad pockets.
 5. **Zero Collision Between Drawer Underside Bowties & Bottom V-Guide Grooves:**
@@ -50,7 +50,7 @@ Follow these engineering invariants and workflows whenever modifying parameters,
 
 ## 4. Verification & Release Workflow
 
-Keep Git history lean — **NEVER commit `.stl`, `.step`, or `.zip` binaries into Git** (they are gitignored). Publish binaries as **GitHub Release Assets** instead!
+Keep Git history lean — **NEVER commit `dist/` or `.step` files** (they are gitignored). Versioned print-ready `.STL` bundles (~5–6 MB total, well under GitHub's 50 MB warning) live cleanly under `releases/vX.Y.Z/` so every GitHub Release tag links directly to its exact frozen `.STL` files and zip!
 
 ```bash
 # 1. Regenerate all STLs & STEPs
@@ -58,14 +58,13 @@ python src/build_cad.py
 
 # 2. Audit watertightness, Z_MIN == 0, H2D bed fit, and update renders
 python tools/verify_and_render_cad.py
-python tools/generate_blueprints.py
 
 # 3. Visually inspect docs/images/cad_render_assembled.png & cad_render_all_parts.png!
 
-# 4. Commit source + docs + updated renders, tag, and publish Release assets:
-git add src/ tools/ docs/ README.md CHANGELOG.md
-git commit -m "chore: release vX.Y.Z — <summary of tolerance or geometry update>"
+# 4. Copy numbered release STLs + zip into releases/vX.Y.Z/, commit, tag, push & create GitHub Release:
+git add src/ tools/ docs/ releases/vX.Y.Z/ README.md CHANGELOG.md AGENTS.md
+git commit -m "release: vX.Y.Z — <summary of tolerance or geometry update>"
 git tag -a vX.Y.Z -m "Release vX.Y.Z"
 git push origin main --tags
-gh release create vX.Y.Z dist/release/* --title "Coffee Machine Vertuo Pod Holder vX.Y.Z" --notes "..."
+gh release create vX.Y.Z --title "Coffee Machine Vertuo Pod Holder vX.Y.Z" --notes-file release_notes.md
 ```

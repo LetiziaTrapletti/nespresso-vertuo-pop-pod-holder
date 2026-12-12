@@ -66,8 +66,8 @@ DRAWER_INTER_ROW_BOWTIE_X = [
 V_RAIL_X_POS = [-103.5, 103.5]
 POD_CENTER_Z_LOCAL = P.DRAWER_FLOOR_T + P.LANE_RIM_DIA / 2.0  # 33.5 mm above drawer base
 
-# Steel dowel X & Z positions in cabinet assembly coordinates
-DOWEL_X_COLS = [-144.0, -48.0, 48.0, 144.0]
+# Steel dowel X & Z positions in cabinet assembly coordinates (shifted cleanly inward for 316.6 mm width!)
+DOWEL_X_COLS = [-140.0, -47.0, 47.0, 140.0]
 DOWEL_Z_LEVELS = [
     P.CABINET_BASE_T / 2.0,                                               # 5.0 mm (center of 10 mm base)
     P.CABINET_BASE_T + P.BAY_CLEAR_H + P.MID_SHELF_T / 2.0,               # 82.0 mm (center of 12 mm mid-shelf)
@@ -107,11 +107,11 @@ def make_bowtie_sketch(length, neck_w, end_w, clearance=0.0):
 
 def build_cabinet_halves():
     """
-    Heavy-duty 2-tier outer cabinet (324.7 x 445.0 x 176.5 mm), split cleanly
+    Heavy-duty 2-tier outer cabinet (316.6 x 445.0 x 176.5 mm), split cleanly
     at Y = 222.5 mm into cabinet_front and cabinet_back.
     """
     t0 = time.time()
-    print("Building outer cabinet (REV 3 — 6.0 mm walls, V-rails at ±103.5 mm)...")
+    print("Building outer cabinet (v1.0.1 — 316.6 mm width, 4.0 mm walls, through-slot side bowties)...")
 
     W = P.CABINET_OUTER_W
     D = P.CABINET_OUTER_D
@@ -192,9 +192,9 @@ def build_cabinet_halves():
                     make_face()
             extrude(rsk.sketch.translate((0, 10.0, 0)), amount=-(D_bay - 16.0))
 
-        # 7. Built-in front ceiling pull-out stop nubs (at X = ±148 mm)
+        # 7. Built-in front ceiling pull-out stop nubs (at X = ±138 mm, clear of Bay 2 corner gussets)
         for bz0 in (bay1_z0, bay2_z0):
-            for sx in (-148.0, 148.0):
+            for sx in (-138.0, 138.0):
                 with Locations((sx, 10.0, bz0 + P.BAY_CLEAR_H - 1.25)):
                     Box(10.0, 8.0, 2.5)
 
@@ -203,20 +203,21 @@ def build_cabinet_halves():
             Box(P.CORD_NOTCH_W, P.CABINET_BACK_WALL_T + 2.0, P.CORD_NOTCH_H, mode=Mode.SUBTRACT)
 
         # 9. 6x Underside pockets for Screwfix 12 mm x 3.2 mm anti-slip pads (SKU: 651XX)
-        for px in (-134.0, 134.0):
+        for px in (-130.0, 130.0):
             for py in (28.0, 190.0, D - 28.0):
                 with Locations((px, py, P.PAD_POCKET_DEPTH / 2.0)):
                     Cylinder(P.PAD_POCKET_DIA / 2.0, P.PAD_POCKET_DEPTH + 0.2, mode=Mode.SUBTRACT)
 
-        # 10. 7x Flush drop-in bowtie dovetail pockets — SIDES (4x) & BOTTOM (3x) ONLY (ZERO ON TOP!)
+        # 10. 7x Bowtie dovetail slots — SIDES (4x THROUGH-SLOTS in 4.0 mm walls) & BOTTOM (3x blind in 10 mm base), ZERO ON TOP!
         bt_pocket_sk = make_bowtie_sketch(
             P.BOWTIE_LEN, P.BOWTIE_NECK_W, P.BOWTIE_END_W, clearance=P.PRINT_TOLERANCE
         )
+        side_thru = P.CABINET_SIDE_WALL_T + 1.0  # Cuts cleanly ALL THE WAY THROUGH 4.0 mm wall!
         for z_bt in SIDE_BOWTIE_Z:
-            pl_left = Plane(origin=(-W / 2.0 - 0.1, P.CABINET_SPLIT_Y, z_bt), x_dir=(0, 1, 0), z_dir=(1, 0, 0))
-            extrude(pl_left * bt_pocket_sk, amount=P.BOWTIE_DEPTH + 0.1, mode=Mode.SUBTRACT)
-            pl_right = Plane(origin=(W / 2.0 + 0.1, P.CABINET_SPLIT_Y, z_bt), x_dir=(0, 1, 0), z_dir=(-1, 0, 0))
-            extrude(pl_right * bt_pocket_sk, amount=P.BOWTIE_DEPTH + 0.1, mode=Mode.SUBTRACT)
+            pl_left = Plane(origin=(-W / 2.0 - 0.5, P.CABINET_SPLIT_Y, z_bt), x_dir=(0, 1, 0), z_dir=(1, 0, 0))
+            extrude(pl_left * bt_pocket_sk, amount=side_thru, mode=Mode.SUBTRACT)
+            pl_right = Plane(origin=(W / 2.0 + 0.5, P.CABINET_SPLIT_Y, z_bt), x_dir=(0, 1, 0), z_dir=(-1, 0, 0))
+            extrude(pl_right * bt_pocket_sk, amount=side_thru, mode=Mode.SUBTRACT)
 
         for x_bt in BOTTOM_BOWTIE_X:
             pl_bot = Plane(origin=(x_bt, P.CABINET_SPLIT_Y, -0.1), x_dir=(0, 1, 0), z_dir=(0, 0, 1))
@@ -343,12 +344,12 @@ def build_drawer_halves():
             with Locations((sx, D / 2.0, H_side / 2.0)):
                 Box(P.DRAWER_SIDE_WALL_T, D, H_side)
 
-        # 4. Back wall (34 mm tall) + 2 subtle rear corner pull-out stop lugs (62.5 mm tall)
+        # 4. Back wall (34 mm tall) + 2 subtle rear corner pull-out stop lugs (64.5 mm tall -> engages 63.5 mm ceiling nub!)
         with Locations((0, D - P.DRAWER_BACK_WALL_T / 2.0, H_side / 2.0)):
             Box(W, P.DRAWER_BACK_WALL_T, H_side)
-        for sx in (-148.0, 148.0):
-            with Locations((sx, D - P.DRAWER_BACK_WALL_T / 2.0, 62.5 / 2.0)):
-                Box(8.0, P.DRAWER_BACK_WALL_T, 62.5)
+        for sx in (-138.0, 138.0):
+            with Locations((sx, D - P.DRAWER_BACK_WALL_T / 2.0, 64.5 / 2.0)):
+                Box(8.0, P.DRAWER_BACK_WALL_T, 64.5)
 
         # 5. Front faceplate (62 mm tall) with smooth minimalist 100 x 15 mm dipped top-edge cutout!
         with BuildSketch(Plane.XZ) as sk_front:
@@ -379,7 +380,7 @@ def build_drawer_halves():
                 make_face()
         extrude(gsk.sketch.translate((0, 6.0, 0)), amount=-(D - 6.0), mode=Mode.SUBTRACT)
 
-        # 8. Subtract 6x UNIFIED BOWTIE DOVETAIL POCKETS across Y = 217.0 mm!
+        # 8. Subtract 6x UNIFIED BOWTIE DOVETAIL SLOTS across Y = 217.0 mm!
         bt_pocket_sk = make_bowtie_sketch(
             P.BOWTIE_LEN, P.BOWTIE_NECK_W, P.BOWTIE_END_W, clearance=P.PRINT_TOLERANCE
         )
@@ -389,13 +390,14 @@ def build_drawer_halves():
             pl_bot = Plane(origin=(x_bt, Y_split, -0.1), x_dir=(0, 1, 0), z_dir=(0, 0, 1))
             extrude(pl_bot * bt_pocket_sk, amount=P.BOWTIE_DEPTH + 0.1, mode=Mode.SUBTRACT)
 
-        # 8b. 2x Side-wall bowtie pockets on the thickened 5.0 mm Left & Right drawer walls!
-        #     Centered vertically at Z = 17.0 mm (half of 34.0 mm wall), 3.0 mm deep -> 2.0 mm solid backing!
+        # 8b. 2x Side-wall THROUGH-SLOT bowties in the 3.0 mm Left & Right drawer walls!
+        #     Cuts cleanly all the way through the 3.0 mm wall -> 2.85 mm bowtie sits flush on both faces!
         z_side_bt = H_side / 2.0
-        pl_left = Plane(origin=(-W / 2.0 - 0.1, Y_split, z_side_bt), x_dir=(0, 1, 0), z_dir=(1, 0, 0))
-        extrude(pl_left * bt_pocket_sk, amount=P.BOWTIE_DEPTH + 0.1, mode=Mode.SUBTRACT)
-        pl_right = Plane(origin=(W / 2.0 + 0.1, Y_split, z_side_bt), x_dir=(0, 1, 0), z_dir=(-1, 0, 0))
-        extrude(pl_right * bt_pocket_sk, amount=P.BOWTIE_DEPTH + 0.1, mode=Mode.SUBTRACT)
+        drw_side_thru = P.DRAWER_SIDE_WALL_T + 1.0
+        pl_left = Plane(origin=(-W / 2.0 - 0.5, Y_split, z_side_bt), x_dir=(0, 1, 0), z_dir=(1, 0, 0))
+        extrude(pl_left * bt_pocket_sk, amount=drw_side_thru, mode=Mode.SUBTRACT)
+        pl_right = Plane(origin=(W / 2.0 + 0.5, Y_split, z_side_bt), x_dir=(0, 1, 0), z_dir=(-1, 0, 0))
+        extrude(pl_right * bt_pocket_sk, amount=drw_side_thru, mode=Mode.SUBTRACT)
 
     full_drawer = drw.part
 

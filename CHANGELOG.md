@@ -3,6 +3,18 @@
 All notable revisions to the **Nespresso Vertuo Pop 2-Tier Pod Holder** are documented here.
 Binary `.STL` and `.STEP` files for each version are attached as downloadable assets on the corresponding [GitHub Release](https://github.com/LetiziaTrapletti/nespresso-vertuo-pop-pod-holder/releases).
 
+## [v1.0.1] — 2026-12-12 (Bambu Lab H2D Single-Nozzle Bed-Fit Fix)
+
+Slimmed the cabinet by **`-8.1 mm`** (`324.7 mm → 316.6 mm`) so both cabinet halves fit comfortably inside the **Bambu Lab H2D's `325 × 320 mm` single-nozzle print zone** with room for an outer brim (`3–4 mm`) on a single spool — **or** rotated `90°` along the `320 mm` Y-axis!
+
+### Changed
+* **Cabinet outer width:** `324.7 mm → 316.6 mm` (`8.4 mm` spare inside H2D single-nozzle X!).
+* **Drawer outer width:** `311.4 mm → 307.4 mm` (all 5 pod lanes retain full `59.0 mm` diameter clearance!).
+* **Through-slot side bowties:** Converted the `4×` cabinet side bowties (`4.0 mm` wall) and `2×`/drawer side bowties (`3.0 mm` wall) to clean **through-slots** — the unified `2.85 mm` bowtie keys now drop straight through and sit flush on both faces!
+* **Pull-out stop & dowel refinement:** Shifted outer Accu `4 × 28 mm` steel dowels inward to `X = ±140.0, ±47.0 mm` (maintaining deep encapsulation), and shifted front ceiling stop nubs & rear stop lugs (`64.5 mm` tall) to `X = ±138.0 mm` for crisp stop engagement clear of Bay 2's `9 mm` corner gussets.
+
+---
+
 ## [v1.0.0] — 2026-12-12 (REV 3 Production Release)
 
 Initial production-ready parametric CAD release for **Bambu Lab H2D** (`325 × 320 × 325 mm`, PLA, **0% supports**).

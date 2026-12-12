@@ -2,19 +2,22 @@
 Single source of truth for all millimeter dimensions of the
 2-Tier, 5-Lane Nespresso Vertuo Pop Pod Cabinet (Bambu Lab H2D, PLA + Accu Steel Dowels).
 
-REV 3 (Heavy-Duty Drawer Bowtie Upgrade):
-  - Removed Z-axis floor block tabs on drawers; replaced with 6x interlocking
-    bowtie dovetail keys PER DRAWER (4x between each of the 5 rows + 2x on the
-    thickened 5.0 mm left & right drawer side walls) so the long 434 mm drawers
-    cannot bend or snap under load!
-  - Thickened drawer side walls from 2.4 mm -> 5.0 mm (34.0 mm tall) to deeply
-    accommodate 3.0 mm flush side bowties with 2.0 mm solid backing.
-  - Cabinet side walls 6.0 mm (324.7 mm total outer width -> still fits H2D 325 mm bed in 1 piece!).
-  - V-guide rails shifted cleanly to X = ±103.5 mm (zero collision with inter-lane bowties!).
-  - ONE unified universal bowtie key size (36 x 12 x 3.0 mm) across both cabinet & drawers
-    (19 needed: 7 cabinet + 12 drawers -> print plate of 20 keys including 1 spare!).
-  - ZERO bowties on the top deck (completely flush, seamless 5.0 mm top surface).
-  - 12x deeply encapsulated Accu 4x28 mm DIN 7 stainless steel dowels (HDP-4-28-A1).
+v1.0.1 (Bambu Lab H2D Single-Nozzle Bed-Fit Upgrade):
+  - Slimmed total cabinet width from 324.7 mm -> 316.6 mm (-8.1 mm!) so the cabinet
+    fits cleanly inside the Bambu Lab H2D 325 mm single-nozzle print zone WITH room
+    for a 3-4 mm outer brim (or 90-deg rotated along the 320 mm Y-axis), without
+    requiring dual-nozzle filament matching!
+  - Achieved zero loss in pod lane clearance (all 5 lanes stay full 59.0 mm!) by
+    converting the 4x cabinet side bowties and 2x/drawer side bowties to clean
+    THROUGH-SLOTS (no blind backing wall needed on the side walls):
+      * Drawer side walls: 5.0 mm -> 3.0 mm (2.85 mm bowtie sits flush on both faces!)
+      * Drawer-to-cabinet side clearance: 0.65 mm -> 0.60 mm per side
+      * Cabinet side walls: 6.0 mm -> 4.0 mm (through-slot bowties + 9 mm Bay-2 gussets)
+  - Retained 6x interlocking unified bowtie keys (36 x 12 x 2.85 mm) per drawer
+    (4x between each of the 5 rows + 2x on left/right side walls) + 7x on cabinet
+    (4x sides + 3x base underside, ZERO on top deck).
+  - Retained 12x deeply encapsulated Accu 4x28 mm DIN 7 stainless steel dowels (HDP-4-28-A1).
+  - V-guide rails remain at X = ±103.5 mm (2.2 mm clear of ±90.9 mm inter-row bowties).
 """
 
 # ---------------------------------------------------------------------------
@@ -56,15 +59,15 @@ CRADLE_HEIGHT = 24.0       # Height of curved cradle dividers above slot floor
 DRAWER_FLOOR_T = 4.0       # Solid base thickness under deepest rim groove
 
 # ---------------------------------------------------------------------------
-# Width stack-up (X-axis) -> 324.7 mm total (fits H2D 325 mm bed in 1 piece!)
+# Width stack-up (X-axis) -> 316.6 mm total (8.4 mm spare on H2D 325 mm single-nozzle X!)
 # ---------------------------------------------------------------------------
 DRAWER_INNER_W = NUM_LANES * LANE_RIM_DIA + (NUM_LANES - 1) * LANE_DIVIDER_T  # 301.4 mm
-DRAWER_SIDE_WALL_T = 5.0   # THICKENED 5.0 mm drawer walls for recessed side bowties!
-DRAWER_OUTER_W = DRAWER_INNER_W + 2 * DRAWER_SIDE_WALL_T                      # 311.4 mm
-DRAWER_SIDE_CLEAR = 0.65                                                       # per side
-CABINET_INNER_W = DRAWER_OUTER_W + 2 * DRAWER_SIDE_CLEAR                      # 312.7 mm
-CABINET_SIDE_WALL_T = 6.0  # HEAVY-DUTY 6.0 mm cabinet side walls (3 mm pocket + 3 mm backing)
-CABINET_OUTER_W = CABINET_INNER_W + 2 * CABINET_SIDE_WALL_T                   # 324.7 mm
+DRAWER_SIDE_WALL_T = 3.0   # 3.0 mm solid walls with flush through-slot side bowties!
+DRAWER_OUTER_W = DRAWER_INNER_W + 2 * DRAWER_SIDE_WALL_T                      # 307.4 mm
+DRAWER_SIDE_CLEAR = 0.60                                                       # per side
+CABINET_INNER_W = DRAWER_OUTER_W + 2 * DRAWER_SIDE_CLEAR                      # 308.6 mm
+CABINET_SIDE_WALL_T = 4.0  # 4.0 mm solid cabinet walls with through-slot side bowties!
+CABINET_OUTER_W = CABINET_INNER_W + 2 * CABINET_SIDE_WALL_T                   # 316.6 mm
 
 # ---------------------------------------------------------------------------
 # Depth stack-up (Y-axis) -> 445.0 mm total (split into Front & Back halves)
@@ -108,7 +111,7 @@ CABINET_TOTAL_H = CABINET_BODY_H + SPILL_LIP_H  # 176.5 mm
 
 # Drawer front & side heights
 DRAWER_FRONT_H = 62.0      # Covers pods cleanly inside 66 mm bay
-DRAWER_SIDE_H = 34.0       # Tall & stiff 5.0 x 34.0 mm side beams for side bowties!
+DRAWER_SIDE_H = 34.0       # Tall 3.0 x 34.0 mm side beams with flush through-slot side bowties!
 # Minimalist dipped top-edge cutout handle (matching rim_slot_closeup)
 HANDLE_DIP_W = 100.0
 HANDLE_DIP_DEPTH = 15.0
@@ -124,17 +127,17 @@ DOWEL_HOLE_DIA = 4.15
 DOWEL_LEN = 28.0
 DOWEL_COUNT = 12
 
-# 2) ONE UNIFIED Drop-In Printed Bowtie Dovetail Key (36 x 12 x 3.0 mm) across BOTH Cabinet & Drawers!
-#    - Cabinet (7x): 2x Left side + 2x Right side + 3x Base underside (ZERO on top deck!)
-#    - Lower Drawer (6x): 4x Underside between each of the 5 rows + 2x Thickened 5.0 mm sides!
-#    - Upper Drawer (6x): 4x Underside between each of the 5 rows + 2x Thickened 5.0 mm sides!
+# 2) ONE UNIFIED Drop-In Printed Bowtie Dovetail Key (36 x 12 x 2.85 mm) across BOTH Cabinet & Drawers!
+#    - Cabinet (7x): 2x Left side (through-slot) + 2x Right side (through-slot) + 3x Base underside (blind), ZERO on top deck!
+#    - Lower Drawer (6x): 4x Underside between each of the 5 rows (blind) + 2x Left/Right sides (through-slot)!
+#    - Upper Drawer (6x): 4x Underside between each of the 5 rows (blind) + 2x Left/Right sides (through-slot)!
 #    Total = 19 keys needed (print plate includes 20 keys = 19 + 1 spare!)
 BOWTIE_LEN = 36.0          # Spans 18 mm into each half across split seam
-BOWTIE_NECK_W = 7.0        # 7 x 3 mm = 21 mm^2 PLA neck (~100 kg tensile strength each!)
+BOWTIE_NECK_W = 7.0        # 7 x 2.85 mm = 20 mm^2 PLA neck (~100 kg tensile strength each!)
 BOWTIE_END_W = 12.0        # Fits cleanly between lanes with 2.2 mm gap to V-grooves!
-BOWTIE_DEPTH = 3.0         # Leaves 2.0 mm backing on 5 mm drawer walls & 3.0 mm on 6 mm cabinet walls!
+BOWTIE_DEPTH = 3.0         # Pocket depth on blind underside slots; side walls use full through-slots!
 BOWTIE_CABINET_COUNT = 7
-BOWTIE_DRAWER_COUNT = 6    # Per drawer (4 inter-row + 2 side walls)
+BOWTIE_DRAWER_COUNT = 6    # Per drawer (4 inter-row + 2 through-slot side walls)
 BOWTIE_TOTAL_NEEDED = BOWTIE_CABINET_COUNT + 2 * BOWTIE_DRAWER_COUNT  # 19 keys!
 BOWTIE_PLATE_COUNT = 20    # 19 needed + 1 spare
 
@@ -154,4 +157,4 @@ PRINT_TOLERANCE = 0.25     # Per-side slip/glue clearance for Bambu PLA
 COUPON_LANES = 1
 COUPON_SLOTS = 8
 COUPON_D = COUPON_SLOTS * SLOT_PITCH + 6.0   # 62.0 mm
-COUPON_W = LANE_RIM_DIA + 2 * 5.0            # 69.0 mm (matches exact 5.0 mm drawer side wall!)
+COUPON_W = LANE_RIM_DIA + 2 * 5.0            # 69.0 mm (keeps 5.0 mm walls on coupon for corner 4 mm dowel test bore)

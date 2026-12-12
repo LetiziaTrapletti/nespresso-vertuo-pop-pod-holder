@@ -56,3 +56,13 @@ This log captures every requirement, trade-off, hardware selection, and design r
 * Unified all bowties across the entire build to **one single `36 × 12 × 2.85 mm` key** (`19` needed → exported as `20×` plate `bowtie_keys_20x.stl` + `1` test key on `test_coupon_1lane.stl`).
 * Gained `+3` extra rim slots per lane (**`59` slots/lane = `295` slots/drawer, `590` slots total**).
 * Verified **100% watertightness (`trimesh`)**, `Z_MIN == 0.00`, H2D fit, and visual `.STL` renders on all 6 parts.
+
+### `v1.0.1` — Bambu Lab H2D Single-Nozzle Bed-Fit Slim-Down (`316.6 mm`)
+* **Trigger (real slicer feedback on Bambu Lab H2D):** On the H2D dual-extruder (`350 × 320 mm` bed), each individual nozzle reaches `325 × 320 mm` (`25 mm` left-only + `300 mm` shared center + `25 mm` right-only). At `324.7 mm` wide (`0.3 mm` spare), adding an outer brim pushed `cabinet_front` and `cabinet_back` ~`2–3 mm` outside the single-nozzle print zone.
+* **Fix (`-8.1 mm` narrower with ZERO loss in pod clearance):**
+  * Converted all **`4×` cabinet side bowties** and **`2×`/drawer side bowties** from blind recessed pockets to clean **through-slots** (eliminating the unused `2–3 mm` blind backing wall on each side!).
+  * Slimmed drawer side walls `5.0 mm → 3.0 mm` (`2.85 mm` bowtie sits completely flush on both inner and outer faces!), drawer-to-cabinet side clearance `0.65 → 0.60 mm`/side, and cabinet side walls `6.0 mm → 4.0 mm`.
+  * **New total outer width = `316.6 mm`** (`8.4 mm` spare inside H2D's `325 mm` single-nozzle X — fits a **`3–4 mm` outer brim** on 1 spool, **AND** fits rotated `90°` along the `320 mm` Y-axis!).
+  * All 5 pod lanes stay full `59.0 mm`, all 4 inter-row bowties (`±30.3, ±90.9 mm`) and V-guide rails (`±103.5 mm`) remain untouched.
+  * Shifted outer steel dowels slightly inward to `±140.0, ±47.0 mm` and aligned pull-out stop nubs & rear stop lugs to `±138.0 mm` (`64.5 mm` tall lug engaging the `63.5 mm` ceiling nub cleanly while clearing Bay 2's `9 mm` corner gussets).
+
